@@ -43,7 +43,7 @@ admin_inicio('Painel', 'painel');
                     <tbody>
                     <?php foreach ($ind['por_edicao'] as $l): ?>
                         <tr>
-                            <td><?= e($l['nome']) ?><?= $l['atual'] ? ' <span class="badge text-bg-warning">atual</span>' : '' ?></td>
+                            <td><?= e($l['nome']) ?><?= $l['atual'] ? ' <span class="badge badge-destaque">atual</span>' : '' ?></td>
                             <td class="text-end"><?= (int) $l['publicados'] ?></td>
                             <td class="text-end"><?= (int) $l['rascunhos'] ?></td>
                             <td class="text-end"><?= (int) $l['arquivados'] ?></td>
@@ -61,7 +61,7 @@ admin_inicio('Painel', 'painel');
             <ul class="list-group list-group-flush">
                 <?php foreach ($ind['recentes'] as $t): ?>
                     <li class="list-group-item px-0 d-flex justify-content-between gap-2">
-                        <a href="<?= e(url('admin/trabalho_form.php', ['id' => $t['id']])) ?>"><?= e(resumir($t['titulo'], 60)) ?></a>
+                        <a class="link-titulo fw-normal" href="<?= e(url('admin/trabalho_form.php', ['id' => $t['id']])) ?>"><?= e(resumir($t['titulo'], 60)) ?></a>
                         <span class="badge text-bg-<?= $cores[$t['status']] ?> align-self-start"><?= e(rotulo_status($t['status'])) ?></span>
                     </li>
                 <?php endforeach; ?>

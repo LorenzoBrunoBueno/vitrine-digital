@@ -7,6 +7,8 @@ Especificação: enunciado do trabalho de recuperação (não incluído no repos
 
 **Tecnologias:** HTML5 · CSS3 · JavaScript · Bootstrap 5.3 (local, sem CDN) · PHP 8.1+ com PDO · MySQL 8 · Apache (XAMPP)
 
+**Tipografia:** Poppins (títulos) e Inter (texto), hospedadas em `public/assets/fonts/` sob a licença SIL OFL 1.1 (arquivos `OFL-*.txt` na mesma pasta), sem serviços externos.
+
 ## Estrutura
 
 ```

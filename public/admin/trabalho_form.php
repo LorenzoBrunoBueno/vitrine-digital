@@ -99,14 +99,13 @@ admin_inicio($id ? 'Editar trabalho' : 'Novo trabalho', 'trabalhos');
                         <?php foreach ($op['subareas'] as $o): ?><option value="<?= $o['id'] ?>" data-area="<?= $o['area_id'] ?>" <?= sel($o['id'], $v['subarea_id']) ?>><?= e($o['nome']) ?></option><?php endforeach; ?>
                     </select>
                 </div>
-                <div class="col-md-6">
-                    <label for="uc_id" class="form-label">Curso / unidade curricular <span class="text-danger">*</span></label>
+                <div class="col-12">
+                    <label for="uc_id" class="form-label">Curso — unidade curricular <span class="text-danger">*</span></label>
                     <select class="form-select" id="uc_id" name="uc_id" required>
                         <option value="">Selecione…</option>
-                        <?php $curso = null; foreach ($op['ucs'] as $o): ?>
-                            <?php if ($o['curso'] !== $curso): ?><?= $curso !== null ? '</optgroup>' : '' ?><optgroup label="<?= e($o['curso']) ?>"><?php $curso = $o['curso']; endif; ?>
-                            <option value="<?= $o['id'] ?>" <?= sel($o['id'], $v['uc_id']) ?>><?= e($o['nome']) ?></option>
-                        <?php endforeach; ?><?= $curso !== null ? '</optgroup>' : '' ?>
+                        <?php foreach ($op['ucs'] as $o): ?>
+                            <option value="<?= $o['id'] ?>" <?= sel($o['id'], $v['uc_id']) ?>><?= e($o['curso'] . ' — ' . $o['nome']) ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
                 <div class="col-md-6">
@@ -116,7 +115,7 @@ admin_inicio($id ? 'Editar trabalho' : 'Novo trabalho', 'trabalhos');
                         <?php foreach ($op['instituicoes'] as $o): ?><option value="<?= $o['id'] ?>" <?= sel($o['id'], $v['instituicao_id']) ?>><?= e($o['nome']) ?></option><?php endforeach; ?>
                     </select>
                 </div>
-                <div class="col-12">
+                <div class="col-md-6">
                     <label for="palavras" class="form-label">Palavras-chave</label>
                     <input type="text" class="form-control" id="palavras" name="palavras" value="<?= e($v['palavras_texto']) ?>" aria-describedby="palavras-ajuda">
                     <div id="palavras-ajuda" class="form-text">Separe por vírgula. Máximo de <?= MAX_PALAVRAS ?>.</div>

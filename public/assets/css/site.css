@@ -2,36 +2,112 @@
    Vitrine Digital de Projetos Acadêmicos — identidade visual (RNF02, RNF03)
    Paleta inspirada no Senac. Laranja é usado como fundo/acento com texto
    escuro: laranja sobre branco não tem contraste suficiente para texto.
+   Fontes hospedadas no próprio site (sem serviços externos — LGPD):
+   Poppins (títulos) e Inter (texto), ambas sob a licença SIL OFL 1.1.
    ========================================================================= */
+
+/* --- Fontes ------------------------------------------------------------- */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../fonts/inter-latin-ext-wght-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/poppins-latin-600-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/poppins-latin-ext-600-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/poppins-latin-700-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/poppins-latin-ext-700-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* --- Variáveis ---------------------------------------------------------- */
 :root {
     --senac-azul: #004A8D;
     --senac-azul-escuro: #00335F;
     --senac-laranja: #F7941D;
     --senac-laranja-claro: #FDE7CC;
     --texto: #1F2933;
+    --texto-suave: #5B6670;
+    --fonte-titulos: 'Poppins', 'Segoe UI', system-ui, sans-serif;
 
+    --bs-font-sans-serif: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
     --bs-primary: var(--senac-azul);
     --bs-primary-rgb: 0, 74, 141;
     --bs-link-color: var(--senac-azul);
     --bs-link-color-rgb: 0, 74, 141;
     --bs-link-hover-color: var(--senac-azul-escuro);
+    --bs-link-hover-color-rgb: 0, 51, 95;
     --bs-body-color: var(--texto);
+    --bs-secondary-color: var(--texto-suave);
     --bs-body-font-size: 1.0625rem;
 }
 
 body { line-height: 1.6; }
 
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .navbar-brand, .fonte-titulo {
+    font-family: var(--fonte-titulos);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+.display-5 { font-weight: 700; }
+
+/* --- Botões ------------------------------------------------------------- */
 .btn-primary {
     --bs-btn-bg: var(--senac-azul);
     --bs-btn-border-color: var(--senac-azul);
     --bs-btn-hover-bg: var(--senac-azul-escuro);
     --bs-btn-hover-border-color: var(--senac-azul-escuro);
     --bs-btn-active-bg: var(--senac-azul-escuro);
+    --bs-btn-active-border-color: var(--senac-azul-escuro);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--senac-azul);
+    --bs-btn-border-color: var(--senac-azul);
+    --bs-btn-hover-bg: var(--senac-azul);
+    --bs-btn-hover-border-color: var(--senac-azul);
+    --bs-btn-active-bg: var(--senac-azul-escuro);
 }
 .btn-destaque {
     background: var(--senac-laranja);
     border-color: var(--senac-laranja);
     color: #1a1a1a;
+    font-family: var(--fonte-titulos);
     font-weight: 600;
 }
 .btn-destaque:hover, .btn-destaque:focus { background: #e07f0b; border-color: #e07f0b; color: #000; }
@@ -39,57 +115,150 @@ body { line-height: 1.6; }
 /* Foco sempre visível para navegação por teclado (RNF11) */
 :focus-visible { outline: 3px solid var(--senac-laranja) !important; outline-offset: 2px; }
 
+/* --- Cabeçalho e rodapé ------------------------------------------------- */
 .site-header { background: var(--senac-azul); }
+.site-header .navbar-brand { font-size: 1.15rem; }
 .site-header .nav-link { color: rgba(255,255,255,.9); }
-.site-header .nav-link.active { color: #fff; font-weight: 600; border-bottom: 3px solid var(--senac-laranja); }
+.site-header .nav-link:hover { color: #fff; }
+.site-header .nav-link.active { color: #fff; font-weight: 600; box-shadow: inset 0 -3px 0 var(--senac-laranja); }
 
 .site-footer { background: var(--senac-azul-escuro); color: #e8eef5; }
 .site-footer a { color: #fff; }
 
+/* --- Página inicial ----------------------------------------------------- */
 .hero {
     background: linear-gradient(135deg, var(--senac-azul) 0%, var(--senac-azul-escuro) 100%);
     color: #fff;
+    padding: 4rem 0 6.5rem;
 }
-.hero .lead { color: #e1e9f2; }
-.hero-numero { font-size: 2.5rem; font-weight: 700; color: var(--senac-laranja); line-height: 1; }
-
-.faixa-edicao {
-    background: var(--senac-laranja-claro);
-    border-left: 6px solid var(--senac-laranja);
+.hero .lead { color: #e1e9f2; max-width: 44rem; }
+.hero .sobretitulo {
+    color: var(--senac-laranja);
+    font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
 }
 
-.badge-area { background: var(--senac-azul); color: #fff; }
+/* Faixa de indicadores sobreposta à base do topo */
+.faixa-indicadores { margin-top: -4rem; position: relative; }
+.indicador-hero {
+    background: #fff; border-radius: .75rem; padding: 1.25rem 1.5rem;
+    box-shadow: 0 .5rem 1.5rem rgba(0, 35, 70, .12);
+    display: flex; align-items: center; gap: 1rem; height: 100%;
+}
+.indicador-hero .valor {
+    font-family: var(--fonte-titulos); font-weight: 700; font-size: 2.25rem; line-height: 1;
+    color: var(--senac-azul); min-width: 3.5rem;
+}
+.indicador-hero .rotulo { color: var(--texto-suave); font-size: .95rem; line-height: 1.35; }
 
-/* Cartões */
-.card-trabalho { transition: box-shadow .15s ease, transform .15s ease; }
-.card-trabalho:hover, .card-trabalho:focus-within { box-shadow: 0 .5rem 1rem rgba(0,0,0,.12); transform: translateY(-2px); }
+.secao-titulo { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.25rem; }
+.secao-titulo h2 { margin: 0; }
+
+/* Cartões de área */
+.area-card {
+    display: flex; flex-direction: column; height: 100%;
+    background: #fff; border: 1px solid #dde3ea; border-top: 4px solid var(--senac-laranja); border-radius: .5rem;
+    padding: 1.25rem; color: inherit; text-decoration: none;
+    transition: box-shadow .15s ease, transform .15s ease, border-color .15s ease;
+}
+.area-card:hover, .area-card:focus-visible {
+    color: inherit; transform: translateY(-2px); border-color: var(--senac-azul);
+    border-top-color: var(--senac-laranja); box-shadow: 0 .5rem 1rem rgba(0, 35, 70, .1);
+}
+.area-card .nome { font-family: var(--fonte-titulos); font-weight: 600; font-size: 1.05rem; color: var(--senac-azul); margin-bottom: .35rem; }
+.area-card .descricao { color: var(--texto-suave); font-size: .9rem; flex-grow: 1; margin-bottom: 1rem; }
+.area-card .rodape { display: flex; justify-content: space-between; align-items: center; font-size: .9rem; font-weight: 600; }
+.area-card .seta { color: var(--senac-laranja); font-size: 1.25rem; line-height: 1; transition: transform .15s ease; }
+.area-card:hover .seta { transform: translateX(3px); }
+
+/* --- Cartões de trabalho ------------------------------------------------ */
+.card-trabalho { border-color: #dde3ea; transition: box-shadow .15s ease, transform .15s ease; }
+.card-trabalho:hover, .card-trabalho:focus-within { box-shadow: 0 .5rem 1.25rem rgba(0, 35, 70, .12); transform: translateY(-2px); }
 .card-trabalho .card-img-top { aspect-ratio: 16 / 9; object-fit: cover; height: auto; }
+.card-trabalho .card-title { font-size: 1.15rem; line-height: 1.3; }
+.card-trabalho .card-title a { color: var(--texto); text-decoration: none; }
+.card-trabalho:hover .card-title a { color: var(--senac-azul); }
+.card-trabalho .autores { color: var(--texto-suave); font-size: .875rem; }
+.card-trabalho .card-text { font-size: .95rem; }
+.card-trabalho .ver-mais { font-weight: 600; font-size: .9rem; color: var(--senac-azul); }
 .capa-vazia {
     aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center;
     background: linear-gradient(135deg, var(--senac-laranja-claro), #fff);
 }
 .capa-vazia span {
-    font-size: 1.25rem; font-weight: 700; color: var(--senac-azul); text-align: center; padding: 0 1.5rem;
-    border-bottom: 4px solid var(--senac-laranja);
+    font-family: var(--fonte-titulos); font-size: 1.15rem; font-weight: 600; color: var(--senac-azul);
+    text-align: center; padding: 0 1.5rem .25rem; border-bottom: 3px solid var(--senac-laranja);
 }
 
-.area-card { border-top: 4px solid var(--senac-laranja); }
+.badge-area { background: var(--senac-azul); color: #fff; font-weight: 600; }
+.badge-destaque { background: var(--senac-laranja-claro); color: #6b3d00; font-weight: 600; }
 
-/* Abas de áreas na vitrine */
-.abas-areas .nav-link { color: var(--senac-azul); }
-.abas-areas .nav-link.active { background: var(--senac-azul); color: #fff; }
+/* --- Vitrine ------------------------------------------------------------ */
+.cabecalho-pagina { background: #f4f6f9; border-bottom: 1px solid #e3e8ee; }
+.edicao-selecionada { color: var(--senac-azul); font-weight: 600; box-shadow: inset 0 -.35em 0 var(--senac-laranja-claro); }
 
-/* Detalhes do trabalho */
-.galeria img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-radius: .375rem; cursor: zoom-in; }
-.ratio iframe { border: 0; }
+.abas-areas { gap: .5rem; }
+.abas-areas .nav-link {
+    color: var(--senac-azul); background: #fff; border: 1px solid #cfd8e3; border-radius: 2rem;
+    padding: .4rem 1rem; white-space: nowrap; font-size: .95rem;
+}
+.abas-areas .nav-link:hover { border-color: var(--senac-azul); }
+.abas-areas .nav-link.active { background: var(--senac-azul); border-color: var(--senac-azul); color: #fff; }
+.abas-areas .nav-link .badge { background: #eef2f7; color: var(--texto); }
+.abas-areas .nav-link.active .badge { background: rgba(255,255,255,.2); color: #fff; }
+
+/* No celular as áreas viram uma linha com rolagem horizontal */
+@media (max-width: 767.98px) {
+    .abas-areas {
+        flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity;
+        margin: 0 calc(var(--bs-gutter-x) * -.5); padding: 0 calc(var(--bs-gutter-x) * .5) .5rem;
+        scrollbar-width: thin;
+    }
+    .abas-areas .nav-item { scroll-snap-align: start; }
+}
+
+.estado-vazio { text-align: center; padding: 3rem 1rem; background: #f8fafc; border: 1px dashed #cfd8e3; border-radius: .75rem; }
+.estado-vazio .icone { font-size: 2.5rem; line-height: 1; margin-bottom: .75rem; }
+
+/* --- Detalhes do trabalho ---------------------------------------------- */
+.voltar { font-size: .95rem; text-decoration: none; }
+.voltar:hover { text-decoration: underline; }
+.titulo-trabalho { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); line-height: 1.2; }
+.creditos { color: var(--texto-suave); }
+.creditos strong { color: var(--texto); font-weight: 600; }
+.capa-trabalho { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .75rem; cursor: zoom-in; }
+.galeria img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-radius: .5rem; cursor: zoom-in; }
+.ratio iframe { border: 0; border-radius: .5rem; }
 .palavra { background: var(--senac-laranja-claro); color: #5a3500; }
 
-/* Admin */
+.ficha { border-color: #dde3ea; }
+.ficha dt {
+    font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+    color: var(--texto-suave); margin-top: 1rem;
+}
+.ficha dt:first-child { margin-top: 0; }
+.ficha dd { margin: .15rem 0 0; }
+
+/* --- Edições ------------------------------------------------------------ */
+.edicao-item {
+    display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;
+    background: #fff; border: 1px solid #dde3ea; border-left: 5px solid var(--senac-azul);
+    border-radius: .5rem; padding: 1.25rem 1.5rem;
+}
+.edicao-item.atual { border-left-color: var(--senac-laranja); }
+.edicao-item .ano { font-family: var(--fonte-titulos); font-weight: 700; font-size: 2rem; color: var(--senac-azul); line-height: 1; min-width: 5rem; }
+.edicao-item .info { flex: 1 1 20rem; }
+
+/* --- Painel administrativo --------------------------------------------- */
 .admin { background: #f4f6f9; }
+.admin-conteudo { max-width: 1320px; }
 .admin .table td, .admin .table th { vertical-align: middle; }
+.admin .table thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); font-weight: 600; }
+.admin .link-titulo { color: var(--texto); font-weight: 600; text-decoration: none; }
+.admin .link-titulo:hover { color: var(--senac-azul); text-decoration: underline; }
 .indicador { border-left: 5px solid var(--senac-azul); }
-.indicador .valor { font-size: 2rem; font-weight: 700; }
+.indicador .valor { font-family: var(--fonte-titulos); font-size: 2rem; font-weight: 700; }
 .miniatura-admin { width: 120px; height: 90px; object-fit: cover; border-radius: .25rem; }
+.admin .site-header .dropdown-menu { --bs-dropdown-link-active-bg: var(--senac-azul); }
 
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
