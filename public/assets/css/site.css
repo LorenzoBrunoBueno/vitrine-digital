@@ -1,0 +1,96 @@
+/* =========================================================================
+   Vitrine Digital de Projetos Acadêmicos — identidade visual (RNF02, RNF03)
+   Paleta inspirada no Senac. Laranja é usado como fundo/acento com texto
+   escuro: laranja sobre branco não tem contraste suficiente para texto.
+   ========================================================================= */
+:root {
+    --senac-azul: #004A8D;
+    --senac-azul-escuro: #00335F;
+    --senac-laranja: #F7941D;
+    --senac-laranja-claro: #FDE7CC;
+    --texto: #1F2933;
+
+    --bs-primary: var(--senac-azul);
+    --bs-primary-rgb: 0, 74, 141;
+    --bs-link-color: var(--senac-azul);
+    --bs-link-color-rgb: 0, 74, 141;
+    --bs-link-hover-color: var(--senac-azul-escuro);
+    --bs-body-color: var(--texto);
+    --bs-body-font-size: 1.0625rem;
+}
+
+body { line-height: 1.6; }
+
+.btn-primary {
+    --bs-btn-bg: var(--senac-azul);
+    --bs-btn-border-color: var(--senac-azul);
+    --bs-btn-hover-bg: var(--senac-azul-escuro);
+    --bs-btn-hover-border-color: var(--senac-azul-escuro);
+    --bs-btn-active-bg: var(--senac-azul-escuro);
+}
+.btn-destaque {
+    background: var(--senac-laranja);
+    border-color: var(--senac-laranja);
+    color: #1a1a1a;
+    font-weight: 600;
+}
+.btn-destaque:hover, .btn-destaque:focus { background: #e07f0b; border-color: #e07f0b; color: #000; }
+
+/* Foco sempre visível para navegação por teclado (RNF11) */
+:focus-visible { outline: 3px solid var(--senac-laranja) !important; outline-offset: 2px; }
+
+.site-header { background: var(--senac-azul); }
+.site-header .nav-link { color: rgba(255,255,255,.9); }
+.site-header .nav-link.active { color: #fff; font-weight: 600; border-bottom: 3px solid var(--senac-laranja); }
+
+.site-footer { background: var(--senac-azul-escuro); color: #e8eef5; }
+.site-footer a { color: #fff; }
+
+.hero {
+    background: linear-gradient(135deg, var(--senac-azul) 0%, var(--senac-azul-escuro) 100%);
+    color: #fff;
+}
+.hero .lead { color: #e1e9f2; }
+.hero-numero { font-size: 2.5rem; font-weight: 700; color: var(--senac-laranja); line-height: 1; }
+
+.faixa-edicao {
+    background: var(--senac-laranja-claro);
+    border-left: 6px solid var(--senac-laranja);
+}
+
+.badge-area { background: var(--senac-azul); color: #fff; }
+
+/* Cartões */
+.card-trabalho { transition: box-shadow .15s ease, transform .15s ease; }
+.card-trabalho:hover, .card-trabalho:focus-within { box-shadow: 0 .5rem 1rem rgba(0,0,0,.12); transform: translateY(-2px); }
+.card-trabalho .card-img-top { aspect-ratio: 16 / 9; object-fit: cover; height: auto; }
+.capa-vazia {
+    aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--senac-laranja-claro), #fff);
+}
+.capa-vazia span {
+    font-size: 1.25rem; font-weight: 700; color: var(--senac-azul); text-align: center; padding: 0 1.5rem;
+    border-bottom: 4px solid var(--senac-laranja);
+}
+
+.area-card { border-top: 4px solid var(--senac-laranja); }
+
+/* Abas de áreas na vitrine */
+.abas-areas .nav-link { color: var(--senac-azul); }
+.abas-areas .nav-link.active { background: var(--senac-azul); color: #fff; }
+
+/* Detalhes do trabalho */
+.galeria img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-radius: .375rem; cursor: zoom-in; }
+.ratio iframe { border: 0; }
+.palavra { background: var(--senac-laranja-claro); color: #5a3500; }
+
+/* Admin */
+.admin { background: #f4f6f9; }
+.admin .table td, .admin .table th { vertical-align: middle; }
+.indicador { border-left: 5px solid var(--senac-azul); }
+.indicador .valor { font-size: 2rem; font-weight: 700; }
+.miniatura-admin { width: 120px; height: 90px; object-fit: cover; border-radius: .25rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

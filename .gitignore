@@ -1,0 +1,26 @@
+# Configuração local: contém usuário e senha do banco
+app/config.php
+.env
+.env.*
+
+# Enunciado da atividade (não versionar)
+ref/
+
+# Arquivos enviados pelo painel (conteúdo de usuários)
+public/uploads/imagens/*
+public/uploads/documentos/*
+!public/uploads/imagens/.gitkeep
+!public/uploads/documentos/.gitkeep
+
+# Backups do banco e dos uploads
+backups/
+*.sql.gz
+*.tar.gz
+
+# Logs e arquivos de sistema/editor
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

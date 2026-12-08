@@ -1,0 +1,26 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Limites de upload (servidores com mod_php). Em PHP-FPM vale o arquivo .user.ini.
+<IfModule mod_php.c>
+    php_value upload_max_filesize 20M
+    php_value post_max_size 64M
+    php_value max_file_uploads 30
+</IfModule>
+
+# Cache de arquivos estáticos (RNF09)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 30 days"
+    ExpiresByType application/javascript "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+
+# Em produção com HTTPS (RNF06), descomente para forçar HTTPS:
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} off
+#     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
